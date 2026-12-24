@@ -3,107 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lottery QW - Live Result</title>
+    <title>Lottery QW - Check Result</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #d32f2f; color: #ffffff; margin: 0; padding: 20px; }
-        .login-box { max-width: 400px; margin: 50px auto; background: #fff; color: #222; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); text-align: center; }
-        .login-box input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 15px; }
-        .btn-login { width: 100%; padding: 12px; background-color: #d32f2f; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; }
-        .container { max-width: 700px; margin: auto; text-align: center; }
-        .header img { max-height: 80px; border-radius: 8px; background: white; padding: 5px; }
-        .header h1 { margin: 10px 0; text-transform: uppercase; letter-spacing: 1px; }
-        .book-btn, .logout-btn { display: inline-block; background: #ffffff; color: #d32f2f; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; margin: 5px 5px 20px; border: none; cursor: pointer; font-size: 14px; }
-        .logout-btn { background: #222; color: #fff; }
-        .ticket-card { background-color: #b71c1c; border: 2px solid #ffffff; border-radius: 10px; padding: 15px 20px; margin: 15px 0; text-align: left; display: flex; justify-content: space-between; align-items: center; }
-        .ticket-info h3 { margin: 0 0 6px; font-size: 20px; color: #ffffff; }
-        .ticket-info p { margin: 3px 0; font-size: 15px; color: #ffffff; }
-        .ticket-num { font-size: 26px; font-weight: bold; color: #ffffff; background: #8e0000; padding: 12px 18px; border-radius: 8px; border: 2px dashed #ffffff; }
-        .hidden { display: none; }
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .container { max-width: 750px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header img { max-height: 75px; border-radius: 8px; }
+        .header h2 { color: #222; margin: 10px 0 5px; text-transform: uppercase; }
+        .book-link { display: inline-block; margin-bottom: 15px; background: #0b6623; color: #fff; padding: 8px 16px; border-radius: 5px; font-weight: bold; text-decoration: none; font-size: 14px; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-box input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        .btn-check { background-color: #d32f2f; color: white; border: none; padding: 12px 25px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        .btn-check:hover { background-color: #b71c1c; }
+        #searchResult { margin-bottom: 25px; padding: 15px; border-radius: 8px; display: none; }
+        .found { background-color: #e8f5e9; border: 1px solid #2e7d32; color: #1b5e20; }
+        .not-found { background-color: #ffebee; border: 1px solid #c62828; color: #b71c1c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; font-size: 14px; }
+        th { background-color: #222; color: white; }
+        .btn-edit { background-color: #f59e0b; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-right: 4px; }
+        .btn-del { background-color: #dc2626; color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<!-- ADMIN LOGIN SECTION -->
-<div id="loginSection" class="login-box">
-    <img src="FB_IMG_1798008141477.jpg" alt="Lottery QW Logo" style="max-height: 70px; border-radius: 8px;">
-    <h2 style="color: #d32f2f;">Result Page Login</h2>
-    <input type="text" id="adminUser" placeholder="Username">
-    <input type="password" id="adminPass" placeholder="Password">
-    <button class="btn-login" onclick="checkLogin()">Login</button>
-    <p id="loginError" style="color: red; font-weight: bold; margin-top: 10px;"></p>
-</div>
-
-<!-- MAIN RESULT SECTION -->
-<div id="mainContent" class="container hidden">
+<div class="container">
     <div class="header">
         <img src="FB_IMG_1798008141477.jpg" alt="Lottery QW Logo">
-        <h1>Lottery QW - Live Result</h1>
-        <a href="index.html" class="book-btn">Book New Ticket →</a>
-        <button class="logout-btn" onclick="logout()">Logout</button>
+        <h2>Lottery QW - Result Check</h2>
+        <a href="index.html" class="book-link">← Book Ticket</a>
     </div>
 
-    <div id="resultContainer"></div>
+    <!-- Section 1: Phone Number Search with Red Check Button -->
+    <div class="search-box">
+        <input type="tel" id="searchPhone" placeholder="Enter Phone Number...">
+        <button class="btn-check" onclick="checkResult()">Check</button>
+    </div>
+
+    <div id="searchResult"></div>
+
+    <!-- Section 2: Winning History (Linked to First Page) -->
+    <h3>Winning History</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Ticket Number</th>
+                <th>Winning Amount</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="winningTable"></tbody>
+    </table>
 </div>
 
 <script>
-    const VALID_USER = "Admin";
-    const VALID_PASS = "803117@@";
-
-    function checkAuth() {
-        if (sessionStorage.getItem('qwAdminLogged') === 'true') {
-            document.getElementById('loginSection').classList.add('hidden');
-            document.getElementById('mainContent').classList.remove('hidden');
-            renderResults();
-        }
-    }
-
-    function checkLogin() {
-        const user = document.getElementById('adminUser').value.trim();
-        const pass = document.getElementById('adminPass').value.trim();
-
-        if (user === VALID_USER && pass === VALID_PASS) {
-            sessionStorage.setItem('qwAdminLogged', 'true');
-            checkAuth();
-        } else {
-            document.getElementById('loginError').innerText = "Galat Username ya Password!";
-        }
-    }
-
-    function logout() {
-        sessionStorage.removeItem('qwAdminLogged');
-        location.reload();
-    }
-
-    function renderResults() {
+    function loadWinningHistory() {
         const tickets = JSON.parse(localStorage.getItem('lotteryQwTickets')) || [];
-        const container = document.getElementById('resultContainer');
-        container.innerHTML = '';
+        const tbody = document.getElementById('winningTable');
+        tbody.innerHTML = '';
 
-        if (tickets.length === 0) {
-            container.innerHTML = '<p>Abhi tak koi ticket apply nahi hua hai.</p>';
-            return;
-        }
-
-        tickets.slice().reverse().forEach(t => {
-            container.innerHTML += `
-                <div class="ticket-card">
-                    <div class="ticket-info">
-                        <h3>Name: ${t.name}</h3>
-                        <p>Phone: ${t.phone}</p>
-                        <p>Winning Amount: ₹${t.amount}</p>
-                    </div>
-                    <div class="ticket-num">
-                        ${t.ticket}
-                    </div>
-                </div>
+        // Reverse order mein dikhane ke liye original index preserve kar rahe hain
+        tickets.map((t, index) => ({ ...t, origIndex: index })).reverse().forEach(t => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${t.name}</td>
+                    <td><strong>${t.ticket}</strong></td>
+                    <td style="color: #0b6623; font-weight: bold;">₹${t.amount}</td>
+                    <td>
+                        <button class="btn-edit" onclick="editTicket(${t.origIndex})">Edit</button>
+                        <button class="btn-del" onclick="deleteTicket(${t.origIndex})">Delete</button>
+                    </td>
+                </tr>
             `;
         });
     }
 
-    window.onload = checkAuth;
-    window.addEventListener('storage', () => {
-        if (sessionStorage.getItem('qwAdminLogged') === 'true') renderResults();
-    });
+    function deleteTicket(index) {
+        if (!confirm("Kya aap is entry ko delete karna chahte hain?")) return;
+        const tickets = JSON.parse(localStorage.getItem('lotteryQwTickets')) || [];
+        tickets.splice(index, 1);
+        localStorage.setItem('lotteryQwTickets', JSON.stringify(tickets));
+        loadWinningHistory();
+    }
+
+    function editTicket(index) {
+        const tickets = JSON.parse(localStorage.getItem('lotteryQwTickets')) || [];
+        const item = tickets[index];
+
+        const newName = prompt("Full Name update karein:", item.name);
+        if (newName === null) return;
+
+        const newPhone = prompt("Phone Number update karein:", item.phone);
+        if (newPhone === null) return;
+
+        const newTicket = prompt("Ticket Number update karein:", item.ticket);
+        if (newTicket === null) return;
+
+        const newAmount = prompt("Winning Amount (₹) update karein:", item.amount);
+        if (newAmount === null) return;
+
+        tickets[index] = {
+            ...item,
+            name: newName.trim() || item.name,
+            phone: newPhone.trim() || item.phone,
+            ticket: newTicket.trim() || item.ticket,
+            amount: newAmount.trim() || item.amount
+        };
+
+        localStorage.setItem('lotteryQwTickets', JSON.stringify(tickets));
+        loadWinningHistory();
+        alert("Record update ho gaya!");
+    }
+
+    function checkResult() {
+        const phoneInput = document.getElementById('searchPhone').value.trim();
+        const resultDiv = document.getElementById('searchResult');
+        const tickets = JSON.parse(localStorage.getItem('lotteryQwTickets')) || [];
+
+        if (!phoneInput) {
+            alert('Kripya phone number dalein!');
+            return;
+        }
+
+        const matched = tickets.filter(t => t.phone === phoneInput);
+        resultDiv.style.display = 'block';
+
+        if (matched.length > 0) {
+            resultDiv.className = 'found';
+            let html = '<h4>🎉 Result Found:</h4>';
+            matched.forEach(m => {
+                html += `<p><strong>Full Name:</strong> ${m.name} | <strong>Ticket No:</strong> ${m.ticket} | <strong>Winning Amount:</strong> ₹${m.amount}</p>`;
+            });
+            resultDiv.innerHTML = html;
+        } else {
+            resultDiv.className = 'not-found';
+            resultDiv.innerHTML = '<strong>No Record Found!</strong> Is phone number par koi ticket nahi mila.';
+        }
+    }
+
+    window.onload = loadWinningHistory;
+    window.addEventListener('storage', loadWinningHistory);
 </script>
 
 </body>
